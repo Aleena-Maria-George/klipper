@@ -14,6 +14,13 @@
 #include "stepper.h" // stepper_event
 #include "trsync.h" // trsync_add_signal
 
+// -----------------------------------------------------------------------------
+// modification by Aleena Maria George
+// Objective: Extend stepper control structure for 6 stepper motors
+// -----------------------------------------------------------------------------
+
+#define MAX_STEPPERS 6  //  for multi-motor robotic system
+
 DECL_CONSTANT("STEPPER_STEP_BOTH_EDGE", 1);
 
 #if CONFIG_INLINE_STEPPER_HACK && CONFIG_WANT_STEPPER_OPTIMIZED_BOTH_EDGE
@@ -50,6 +57,9 @@ struct stepper {
     // gcc (pre v6) does better optimization when uint8_t are bitfields
     uint8_t flags : 8;
 };
+
+// TODO: Extend GPIO and timer setup for Stepper 5 and Stepper 6
+
 
 enum { POSITION_BIAS=0x40000000 };
 
